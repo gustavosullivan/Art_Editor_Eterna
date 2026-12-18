@@ -9,14 +9,16 @@ import {
   watermarkTunes,
 } from '../data/watermarks'
 import type { ArtHistory, HistoryEntry } from '../history'
-import type { Definitivo7Modelo, LayoutId } from '../types'
+import type { Definitivo7Modelo, DefinitivoBg, LayoutId } from '../types'
 
 type WelcomeScreenProps = {
-  onConfirm: (layoutId: LayoutId, definitivo7Modelo?: Definitivo7Modelo) => void
+  onConfirm: (layoutId: LayoutId, definitivo7Modelo?: Definitivo7Modelo, definitivoBg?: DefinitivoBg) => void
   onCreate: () => void
   onBack: () => void
   definitivo7Modelo: Definitivo7Modelo
   onDefinitivo7ModeloChange: (modelo: Definitivo7Modelo) => void
+  definitivoBg: DefinitivoBg
+  onDefinitivoBgChange: (bg: DefinitivoBg) => void
   history: ArtHistory
   onOpenHistory: (entry: HistoryEntry) => void
 }
@@ -35,6 +37,8 @@ export default function WelcomeScreen({
   onBack,
   definitivo7Modelo,
   onDefinitivo7ModeloChange,
+  definitivoBg,
+  onDefinitivoBgChange,
   history,
   onOpenHistory,
 }: WelcomeScreenProps) {
@@ -151,12 +155,15 @@ export default function WelcomeScreen({
                     >
                       <div className="carousel__slide-face">
                         <PreviewFit
-                          resetKey={`${option.id}-${option.id === 'definitivo7dias' ? definitivo7Modelo : 1}-${offset === 0}`}
+                          resetKey={`${option.id}-${option.id === 'definitivo7dias' ? definitivo7Modelo : option.id === 'definitivo' ? definitivoBg : 1}-${offset === 0}`}
                         >
                           <ArtLayout
                             layoutId={option.id}
                             definitivo7Modelo={
                               option.id === 'definitivo7dias' ? definitivo7Modelo : 1
+                            }
+                            definitivoBg={
+                              option.id === 'definitivo' ? definitivoBg : 'blue'
                             }
                             fields={
                               option.id === 'definitivo' || option.id === 'definitivo7dias'
@@ -190,9 +197,27 @@ export default function WelcomeScreen({
             </div>
 
             <div
-              className={`carousel__meta${selected.id === 'definitivo7dias' ? ' carousel__meta--modelos' : ''}`}
+              className={`carousel__meta${selected.id === 'definitivo7dias' || selected.id === 'definitivo' ? ' carousel__meta--modelos' : ''}`}
             >
               <p className="carousel__name">{selected.name}</p>
+              {selected.id === 'definitivo' ? (
+                <div className="modelo-switch" role="group" aria-label="Cor de fundo">
+                  <button
+                    type="button"
+                    className={`bg-switch__ball bg-switch__ball--blue${definitivoBg === 'blue' ? ' is-active' : ''}`}
+                    aria-label="Fundo azul"
+                    aria-pressed={definitivoBg === 'blue'}
+                    onClick={() => onDefinitivoBgChange('blue')}
+                  />
+                  <button
+                    type="button"
+                    className={`bg-switch__ball bg-switch__ball--beige${definitivoBg === 'beige' ? ' is-active' : ''}`}
+                    aria-label="Fundo bege"
+                    aria-pressed={definitivoBg === 'beige'}
+                    onClick={() => onDefinitivoBgChange('beige')}
+                  />
+                </div>
+              ) : null}
               {selected.id === 'definitivo7dias' ? (
                 <div className="modelo-switch" role="group" aria-label="Modelo">
                   <span className="modelo-switch__label">Modelo</span>
@@ -257,6 +282,7 @@ export default function WelcomeScreen({
             onConfirm(
               selected.id,
               selected.id === 'definitivo7dias' ? definitivo7Modelo : 1,
+              selected.id === 'definitivo' ? definitivoBg : 'blue',
             )
           }
         >

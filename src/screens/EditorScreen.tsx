@@ -10,6 +10,7 @@ import type {
   ArtFields,
   ClassicoBorderMode,
   Definitivo7Modelo,
+  DefinitivoBg,
   LayoutId,
   PhotoTransform,
 } from '../types'
@@ -22,6 +23,7 @@ import {
 type EditorScreenProps = {
   layoutId: LayoutId
   definitivo7Modelo: Definitivo7Modelo
+  definitivoBg: DefinitivoBg
   fields: ArtFields
   photoUrl: string | null
   photoTransform: PhotoTransform
@@ -72,6 +74,7 @@ const BORDER_LABEL = {
 export default function EditorScreen({
   layoutId,
   definitivo7Modelo,
+  definitivoBg,
   fields,
   photoUrl,
   photoTransform,
@@ -192,10 +195,11 @@ export default function EditorScreen({
       </header>
 
       <div className="editor__canvas" ref={artRef}>
-        <EditorArtFit resetKey={`${layoutId}-${definitivo7Modelo}`}>
+        <EditorArtFit resetKey={`${layoutId}-${definitivo7Modelo}-${definitivoBg}`}>
           <ArtLayout
             layoutId={layoutId}
             definitivo7Modelo={definitivo7Modelo}
+            definitivoBg={definitivoBg}
             fields={fields}
             photoUrl={photoUrl}
             photoTransform={photoTransform}

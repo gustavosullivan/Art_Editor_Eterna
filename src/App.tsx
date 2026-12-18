@@ -19,6 +19,7 @@ import {
   type ArtFields,
   type ClassicoBorderMode,
   type Definitivo7Modelo,
+  type DefinitivoBg,
   type LayoutId,
   type PhotoTransform,
 } from './types'
@@ -54,6 +55,7 @@ export default function App() {
   const [visibility, setVisibility] = useState(defaultVisibility)
   const [livrePieces, setLivrePieces] = useState<LivrePieces>(defaultLivrePieces)
   const [definitivo7Modelo, setDefinitivo7Modelo] = useState<Definitivo7Modelo>(1)
+  const [definitivoBg, setDefinitivoBg] = useState<DefinitivoBg>('blue')
   const [history, setHistory] = useState<ArtHistory>(() => loadHistory())
 
   function updateField<K extends keyof ArtFields>(key: K, value: ArtFields[K]) {
@@ -97,6 +99,7 @@ export default function App() {
     })
     setLayoutId(entry.layoutId)
     setDefinitivo7Modelo(entry.definitivo7Modelo)
+    setDefinitivoBg(entry.definitivoBg ?? 'blue')
     setFields({ ...entry.fields, ...officialContact })
     setPhotoTransform(entry.photoTransform)
     setLogoOffset(entry.logoOffset)
@@ -114,6 +117,7 @@ export default function App() {
     const entry: HistoryEntry = {
       layoutId,
       definitivo7Modelo,
+      definitivoBg,
       fields,
       photoUrl: photoUrlStored,
       photoTransform,
@@ -127,9 +131,11 @@ export default function App() {
     setHistory((current) => saveHistory(current, kind, entry))
   }
 
-  function openLayout(id: LayoutId, modelo: Definitivo7Modelo = 1) {
+  function openLayout(id: LayoutId, modelo: Definitivo7Modelo = 1, bg: DefinitivoBg = 'blue') {
     const nextModelo = id === 'definitivo7dias' ? modelo : 1
+    const nextBg = id === 'definitivo' ? bg : 'blue'
     setDefinitivo7Modelo(nextModelo)
+    setDefinitivoBg(nextBg)
     setLayoutId(id)
     applyLayoutDefaults(id, nextModelo)
     setStep('editor')
@@ -147,6 +153,8 @@ export default function App() {
         onCreate={() => openLayout('livre')}
         definitivo7Modelo={definitivo7Modelo}
         onDefinitivo7ModeloChange={setDefinitivo7Modelo}
+        definitivoBg={definitivoBg}
+        onDefinitivoBgChange={setDefinitivoBg}
         history={history}
         onOpenHistory={openHistory}
       />
@@ -157,6 +165,7 @@ export default function App() {
     <EditorScreen
       layoutId={layoutId}
       definitivo7Modelo={definitivo7Modelo}
+      definitivoBg={definitivoBg}
       fields={fields}
       photoUrl={photoUrl}
       photoTransform={photoTransform}

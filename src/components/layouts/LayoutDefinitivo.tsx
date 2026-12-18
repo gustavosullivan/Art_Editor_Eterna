@@ -369,14 +369,16 @@ export default function LayoutDefinitivo({
   classicoBorder = defaultClassicoBorder,
   titleVariant = 'homenagem',
   definitivo7Modelo = 1,
+  definitivoBg = 'blue',
   watermark,
 }: LayoutDefinitivoProps) {
   const isSetimoTitle = titleVariant === 'setimo'
   const isModelo2 = isSetimoTitle && definitivo7Modelo === 2
+  const isBeige = !isSetimoTitle && definitivoBg === 'beige'
 
   return (
     <article
-      className={`art art--definitivo${isSetimoTitle ? ' art--definitivo-7dias' : ''}${isModelo2 ? ' art--definitivo-m2' : ''}${preview ? ' art--definitivo-preview' : ''}`}
+      className={`art art--definitivo${isSetimoTitle ? ' art--definitivo-7dias' : ''}${isModelo2 ? ' art--definitivo-m2' : ''}${isBeige ? ' art--definitivo-beige' : ''}${preview ? ' art--definitivo-preview' : ''}`}
     >
       <div className="definitivo-sheet" aria-hidden="true" />
 

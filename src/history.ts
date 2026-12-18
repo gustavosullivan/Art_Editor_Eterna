@@ -6,6 +6,7 @@ import {
   type ArtFields,
   type ClassicoBorderMode,
   type Definitivo7Modelo,
+  type DefinitivoBg,
   type LayoutId,
   type PhotoTransform,
 } from './types'
@@ -27,6 +28,7 @@ export type HistoryVisibility = {
 export type HistoryEntry = {
   layoutId: LayoutId
   definitivo7Modelo: Definitivo7Modelo
+  definitivoBg?: DefinitivoBg
   fields: ArtFields
   photoUrl: string | null
   photoTransform: PhotoTransform
