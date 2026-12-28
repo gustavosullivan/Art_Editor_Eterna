@@ -238,9 +238,12 @@ async function captureArt(target: HTMLElement, pixelRatio: number) {
             const isClassico =
               img.classList.contains('classico-watermark__img') ||
               img.classList.contains('definitivo-watermark__img')
-            img.style.filter = isClassico
-              ? 'brightness(0.72) sepia(0.9) hue-rotate(185deg) saturate(2.8)'
-              : 'none'
+            const ivory = element.classList.contains('art--bg-beige')
+            img.style.filter = ivory
+              ? 'brightness(0) saturate(100%) invert(54%) sepia(14%) saturate(620%) hue-rotate(42deg) brightness(0.92)'
+              : isClassico
+                ? 'brightness(0.72) sepia(0.9) hue-rotate(185deg) saturate(2.8)'
+                : 'none'
             img.style.opacity = isClassico ? '0.26' : '0.11'
           })
         element.querySelectorAll<HTMLElement>('.classico-backdrop__wash').forEach((el) => {

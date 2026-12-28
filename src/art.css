@@ -1318,6 +1318,19 @@
   opacity: 0.11 !important;
 }
 
+/* Marfim: marca d'água em verde sálvia, no tom das folhas da arte de referência */
+.art--bg-beige .classico-watermark__img,
+.art--bg-beige .definitivo-watermark__img,
+.art--bg-beige .setimo-watermark__img,
+.art--bg-beige .tpl-watermark__img,
+.art.is-exporting.art--bg-beige .classico-watermark__img,
+.art.is-exporting.art--bg-beige .definitivo-watermark__img,
+.art.is-exporting.art--bg-beige .setimo-watermark__img,
+.art.is-exporting.art--bg-beige .tpl-watermark__img {
+  filter: brightness(0) saturate(100%) invert(54%) sepia(14%) saturate(620%)
+    hue-rotate(42deg) brightness(0.92) !important;
+}
+
 .art.is-exporting .classico-backdrop__wash {
   opacity: 0 !important;
 }
