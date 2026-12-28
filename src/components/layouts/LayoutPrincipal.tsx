@@ -32,7 +32,7 @@ export default function LayoutPrincipal({
 }: LayoutProps) {
   const isBeige = definitivoBg === 'beige'
   const templateSrc = `${import.meta.env.BASE_URL}templates/${isBeige ? 'convite-principal-bege.png' : 'convite-principal.png'}`
-  const paper = isBeige ? '#eadcc4' : '#efeff1'
+  const paper = isBeige ? '#f4efe2' : '#efeff1'
   const canEdit = !preview
 
   return (

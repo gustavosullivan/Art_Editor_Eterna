@@ -516,7 +516,7 @@
 }
 
 .bg-switch__ball--beige {
-  background: #eadcc4;
+  background: #f4efe2;
 }
 
 .bg-switch__ball.is-active {
@@ -1583,8 +1583,8 @@ textarea.editable--card {
 }
 
 .art--classico.art--bg-beige {
-  --classico-paper: #eadcc4;
-  background: #eadcc4;
+  --classico-paper: #f4efe2;
+  background: #f4efe2;
 }
 
 .art--classico.art--bg-beige .classico-backdrop__wash {
@@ -1620,8 +1620,8 @@ textarea.editable--card {
 }
 
 .art--aviso.art--bg-beige {
-  --aviso-paper: #eadcc4;
-  background: #eadcc4;
+  --aviso-paper: #f4efe2;
+  background: #f4efe2;
 }
 
 .art--aviso.art--bg-beige .aviso-sheet {
@@ -3504,7 +3504,7 @@ input.classico-footer__field--phone {
    Missa de Sétimo Dia (temporário) — fundo + assets
    ═══════════════════════════════════════════ */
 .art--principal.art--bg-beige {
-  --principal-paper: #eadcc4;
+  --principal-paper: #f4efe2;
 }
 
 .art--setimo {
@@ -4723,8 +4723,8 @@ input.setimo-footer__field--phone {
 
 .art--definitivo.art--definitivo-beige,
 .art--definitivo.art--bg-beige {
-  --classico-paper: #eadcc4;
-  background: #eadcc4;
+  --classico-paper: #f4efe2;
+  background: #f4efe2;
 }
 
 .art--definitivo.art--definitivo-beige .definitivo-sheet,
@@ -4735,7 +4735,7 @@ input.setimo-footer__field--phone {
 }
 
 .art--setimo.art--bg-beige {
-  --setimo-paper: #eadcc4;
+  --setimo-paper: #f4efe2;
 }
 
 .art--definitivo .art__inner {
