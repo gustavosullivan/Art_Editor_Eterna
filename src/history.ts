@@ -160,6 +160,7 @@ function readEntry(value: unknown): HistoryEntry | null {
   return {
     layoutId: source.layoutId,
     definitivo7Modelo: source.definitivo7Modelo === 2 ? 2 : 1,
+    definitivoBg: source.definitivoBg === 'beige' ? 'beige' : 'blue',
     fields,
     photoUrl: typeof source.photoUrl === 'string' && source.photoUrl.startsWith('data:') ? source.photoUrl : null,
     photoTransform: readTransform(source.photoTransform),

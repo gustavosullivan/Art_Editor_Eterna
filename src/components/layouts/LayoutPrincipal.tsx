@@ -28,12 +28,15 @@ export default function LayoutPrincipal({
   onRemovePersonAge,
   onRemoveLogo,
   classicoBorder = 'off',
+  definitivoBg = 'blue',
 }: LayoutProps) {
-  const templateSrc = `${import.meta.env.BASE_URL}templates/convite-principal.png`
+  const isBeige = definitivoBg === 'beige'
+  const templateSrc = `${import.meta.env.BASE_URL}templates/${isBeige ? 'convite-principal-bege.png' : 'convite-principal.png'}`
+  const paper = isBeige ? '#eadcc4' : '#efeff1'
   const canEdit = !preview
 
   return (
-    <article className={`art art--principal${preview ? ' art--principal-preview' : ''}`}>
+    <article className={`art art--principal${isBeige ? ' art--bg-beige' : ''}${preview ? ' art--principal-preview' : ''}`}>
       {!preview && classicoBorder === 'navy' ? (
         <div className="classico-edge classico-edge--navy" aria-hidden="true" />
       ) : null}
@@ -47,7 +50,7 @@ export default function LayoutPrincipal({
       <div className="tpl tpl-moldura-clean" aria-hidden="true">
         <svg viewBox="0 0 100 120" preserveAspectRatio="none">
           <path
-            fill="#efeff1"
+            fill={paper}
             d="M22 3.4 H78 C84 3.4 90 6.6 93.5 13.2 L97.8 24 C99.5 28.8 100 33.6 100 38.4 V81.6 C100 86.4 99.5 91.2 97.8 96 L93.5 106.8 C90 113.4 84 116.6 78 116.6 H22 C16 116.6 10 113.4 6.5 106.8 L2.2 96 C0.5 91.2 0 86.4 0 81.6 V38.4 C0 33.6 0.5 28.8 2.2 24 L6.5 13.2 C10 6.6 16 3.4 22 3.4 Z"
           />
         </svg>

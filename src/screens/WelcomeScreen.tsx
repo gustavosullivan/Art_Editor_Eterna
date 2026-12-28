@@ -155,16 +155,14 @@ export default function WelcomeScreen({
                     >
                       <div className="carousel__slide-face">
                         <PreviewFit
-                          resetKey={`${option.id}-${option.id === 'definitivo7dias' ? definitivo7Modelo : option.id === 'definitivo' ? definitivoBg : 1}-${offset === 0}`}
+                          resetKey={`${option.id}-${option.id === 'definitivo7dias' ? definitivo7Modelo : 1}-${definitivoBg}-${offset === 0}`}
                         >
                           <ArtLayout
                             layoutId={option.id}
                             definitivo7Modelo={
                               option.id === 'definitivo7dias' ? definitivo7Modelo : 1
                             }
-                            definitivoBg={
-                              option.id === 'definitivo' ? definitivoBg : 'blue'
-                            }
+                            definitivoBg={definitivoBg}
                             fields={
                               option.id === 'definitivo' || option.id === 'definitivo7dias'
                                 ? option.id === 'definitivo7dias' && definitivo7Modelo === 2
@@ -196,28 +194,24 @@ export default function WelcomeScreen({
               </div>
             </div>
 
-            <div
-              className={`carousel__meta${selected.id === 'definitivo7dias' || selected.id === 'definitivo' ? ' carousel__meta--modelos' : ''}`}
-            >
+            <div className="carousel__meta carousel__meta--modelos">
               <p className="carousel__name">{selected.name}</p>
-              {selected.id === 'definitivo' ? (
-                <div className="modelo-switch" role="group" aria-label="Cor de fundo">
-                  <button
-                    type="button"
-                    className={`bg-switch__ball bg-switch__ball--blue${definitivoBg === 'blue' ? ' is-active' : ''}`}
-                    aria-label="Fundo azul"
-                    aria-pressed={definitivoBg === 'blue'}
-                    onClick={() => onDefinitivoBgChange('blue')}
-                  />
-                  <button
-                    type="button"
-                    className={`bg-switch__ball bg-switch__ball--beige${definitivoBg === 'beige' ? ' is-active' : ''}`}
-                    aria-label="Fundo bege"
-                    aria-pressed={definitivoBg === 'beige'}
-                    onClick={() => onDefinitivoBgChange('beige')}
-                  />
-                </div>
-              ) : null}
+              <div className="modelo-switch" role="group" aria-label="Cor de fundo">
+                <button
+                  type="button"
+                  className={`bg-switch__ball bg-switch__ball--blue${definitivoBg === 'blue' ? ' is-active' : ''}`}
+                  aria-label="Fundo azul"
+                  aria-pressed={definitivoBg === 'blue'}
+                  onClick={() => onDefinitivoBgChange('blue')}
+                />
+                <button
+                  type="button"
+                  className={`bg-switch__ball bg-switch__ball--beige${definitivoBg === 'beige' ? ' is-active' : ''}`}
+                  aria-label="Fundo bege"
+                  aria-pressed={definitivoBg === 'beige'}
+                  onClick={() => onDefinitivoBgChange('beige')}
+                />
+              </div>
               {selected.id === 'definitivo7dias' ? (
                 <div className="modelo-switch" role="group" aria-label="Modelo">
                   <span className="modelo-switch__label">Modelo</span>
@@ -282,7 +276,7 @@ export default function WelcomeScreen({
             onConfirm(
               selected.id,
               selected.id === 'definitivo7dias' ? definitivo7Modelo : 1,
-              selected.id === 'definitivo' ? definitivoBg : 'blue',
+              definitivoBg,
             )
           }
         >

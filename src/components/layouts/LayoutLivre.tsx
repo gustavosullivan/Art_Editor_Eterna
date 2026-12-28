@@ -43,12 +43,14 @@ export default function LayoutLivre({
   onFieldChange,
   preview = false,
   classicoBorder = defaultClassicoBorder,
+  definitivoBg = 'blue',
 }: LayoutProps) {
   const website = fields.website || officialContact.website
   const phone = fields.phone || officialContact.phone
+  const isBeige = definitivoBg === 'beige'
 
   return (
-    <article className={`art art--aviso${preview ? ' art--aviso-preview' : ''}`}>
+    <article className={`art art--aviso${isBeige ? ' art--bg-beige' : ''}${preview ? ' art--aviso-preview' : ''}`}>
       <div className="aviso-sheet" aria-hidden="true" />
 
       {!preview && classicoBorder === 'navy' ? (

@@ -374,11 +374,11 @@ export default function LayoutDefinitivo({
 }: LayoutDefinitivoProps) {
   const isSetimoTitle = titleVariant === 'setimo'
   const isModelo2 = isSetimoTitle && definitivo7Modelo === 2
-  const isBeige = !isSetimoTitle && definitivoBg === 'beige'
+  const isBeige = definitivoBg === 'beige'
 
   return (
     <article
-      className={`art art--definitivo${isSetimoTitle ? ' art--definitivo-7dias' : ''}${isModelo2 ? ' art--definitivo-m2' : ''}${isBeige ? ' art--definitivo-beige' : ''}${preview ? ' art--definitivo-preview' : ''}`}
+      className={`art art--definitivo${isSetimoTitle ? ' art--definitivo-7dias' : ''}${isModelo2 ? ' art--definitivo-m2' : ''}${isBeige ? ' art--definitivo-beige art--bg-beige' : ''}${preview ? ' art--definitivo-preview' : ''}`}
     >
       <div className="definitivo-sheet" aria-hidden="true" />
 

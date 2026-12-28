@@ -42,7 +42,7 @@ export type LayoutProps = {
   watermark?: { x: number; y: number; scale: number }
   /** Modelo 1 ou 2 — só o definitivo de 7 dias */
   definitivo7Modelo?: Definitivo7Modelo
-  /** Cor de fundo — só o Modelo Definitivo */
+  /** Cor de fundo: azul original ou bege */
   definitivoBg?: DefinitivoBg
 }
 

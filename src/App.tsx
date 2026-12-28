@@ -133,7 +133,7 @@ export default function App() {
 
   function openLayout(id: LayoutId, modelo: Definitivo7Modelo = 1, bg: DefinitivoBg = 'blue') {
     const nextModelo = id === 'definitivo7dias' ? modelo : 1
-    const nextBg = id === 'definitivo' ? bg : 'blue'
+    const nextBg = bg
     setDefinitivo7Modelo(nextModelo)
     setDefinitivoBg(nextBg)
     setLayoutId(id)
@@ -150,7 +150,7 @@ export default function App() {
       <WelcomeScreen
         onBack={() => setStep('splash')}
         onConfirm={openLayout}
-        onCreate={() => openLayout('livre')}
+        onCreate={() => openLayout('livre', 1, definitivoBg)}
         definitivo7Modelo={definitivo7Modelo}
         onDefinitivo7ModeloChange={setDefinitivo7Modelo}
         definitivoBg={definitivoBg}

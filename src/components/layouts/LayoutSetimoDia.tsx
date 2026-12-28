@@ -83,11 +83,13 @@ export default function LayoutSetimoDia({
   onRemovePersonName,
   onRemoveLogo,
   classicoBorder = 'off',
+  definitivoBg = 'blue',
 }: LayoutProps) {
   const canEdit = !preview
+  const isBeige = definitivoBg === 'beige'
 
   return (
-    <article className={`art art--setimo${preview ? ' art--setimo-preview' : ''}`}>
+    <article className={`art art--setimo${isBeige ? ' art--bg-beige' : ''}${preview ? ' art--setimo-preview' : ''}`}>
       {!preview && classicoBorder === 'navy' ? (
         <div className="classico-edge classico-edge--navy" aria-hidden="true" />
       ) : null}

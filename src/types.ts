@@ -64,5 +64,5 @@ export type LayoutOption = {
 /** Variação só do Modelo Definitivo de 7 Dias */
 export type Definitivo7Modelo = 1 | 2
 
-/** Cor de fundo do Modelo Definitivo */
+/** Cor de fundo dos layouts (azul original ou bege) */
 export type DefinitivoBg = 'blue' | 'beige'

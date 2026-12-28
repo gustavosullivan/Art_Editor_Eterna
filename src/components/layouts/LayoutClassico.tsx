@@ -86,12 +86,14 @@ export default function LayoutClassico({
   classicoBorder = defaultClassicoBorder,
   titleVariant = 'homenagem',
   watermark,
+  definitivoBg = 'blue',
 }: LayoutClassicoProps) {
   const isSetimoTitle = titleVariant === 'setimo'
+  const isBeige = definitivoBg === 'beige'
 
   return (
     <article
-      className={`art art--classico${isSetimoTitle ? ' art--classico-7dias' : ''}${preview ? ' art--classico-preview' : ''}`}
+      className={`art art--classico${isSetimoTitle ? ' art--classico-7dias' : ''}${isBeige ? ' art--bg-beige' : ''}${preview ? ' art--classico-preview' : ''}`}
     >
       <ClassicoBackdrop />
 

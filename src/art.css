@@ -516,7 +516,7 @@
 }
 
 .bg-switch__ball--beige {
-  background: #d1af94;
+  background: #eadcc4;
 }
 
 .bg-switch__ball.is-active {
@@ -1582,6 +1582,18 @@ textarea.editable--card {
     radial-gradient(circle at 90% 70%, rgba(26, 55, 100, 0.05), transparent 40%);
 }
 
+.art--classico.art--bg-beige {
+  --classico-paper: #eadcc4;
+  background: #eadcc4;
+}
+
+.art--classico.art--bg-beige .classico-backdrop__wash {
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.42), transparent 52%),
+    radial-gradient(circle at 15% 85%, rgba(140, 108, 70, 0.07), transparent 42%),
+    radial-gradient(circle at 90% 70%, rgba(120, 90, 50, 0.05), transparent 40%);
+}
+
 /* Layout de aviso (Criar) — estrutura fixa, sem blocos arrastáveis */
 .art--aviso {
   --aviso-navy: #1a2744;
@@ -1605,6 +1617,17 @@ textarea.editable--card {
   background:
     radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.72), transparent 54%),
     radial-gradient(circle at 14% 88%, rgba(90, 130, 180, 0.07), transparent 42%);
+}
+
+.art--aviso.art--bg-beige {
+  --aviso-paper: #eadcc4;
+  background: #eadcc4;
+}
+
+.art--aviso.art--bg-beige .aviso-sheet {
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.38), transparent 54%),
+    radial-gradient(circle at 14% 88%, rgba(140, 108, 70, 0.07), transparent 42%);
 }
 
 .art--aviso .aviso-inner {
@@ -2433,10 +2456,11 @@ input.classico-footer__field--phone {
 
 /* Modelo principal — PNG oficial + moldura-mask + inputs */
 .art--principal {
+  --principal-paper: #efeff1;
   position: relative;
   width: min(100%, 400px);
   aspect-ratio: 768 / 1024;
-  background: #efeff1;
+  background: var(--principal-paper);
   overflow: hidden;
   padding: 0;
   container-type: inline-size;
@@ -2542,7 +2566,7 @@ input.classico-footer__field--phone {
   aspect-ratio: unset;
   box-shadow: none;
   overflow: hidden;
-  background: #efeff1;
+  background: var(--principal-paper, #efeff1);
   filter: none;
   isolation: isolate;
 }
@@ -2568,7 +2592,7 @@ input.classico-footer__field--phone {
   justify-content: center;
   gap: 0.25rem;
   padding: 0.75rem;
-  background: #efeff1;
+  background: var(--principal-paper, #efeff1);
   color: #1a2744;
   font-size: 0.62rem;
   font-weight: 600;
@@ -2600,7 +2624,7 @@ input.classico-footer__field--phone {
   width: 68%;
   height: 28.6%;
   z-index: 2;
-  background: #efeff1;
+  background: var(--principal-paper, #efeff1);
   pointer-events: none;
 }
 
@@ -2611,7 +2635,7 @@ input.classico-footer__field--phone {
   width: 70%;
   height: 13.8%;
   z-index: 2;
-  background: #efeff1;
+  background: var(--principal-paper, #efeff1);
   pointer-events: none;
   border-radius: 0;
 }
@@ -2623,7 +2647,7 @@ input.classico-footer__field--phone {
   width: 70%;
   height: 8.6%;
   z-index: 2;
-  background: #efeff1;
+  background: var(--principal-paper, #efeff1);
   pointer-events: none;
   border-radius: 0;
 }
@@ -2635,7 +2659,7 @@ input.classico-footer__field--phone {
   width: 48%;
   height: 10.5%;
   z-index: 2;
-  background: #efeff1;
+  background: var(--principal-paper, #efeff1);
   pointer-events: none;
   border-radius: 8px;
 }
@@ -2647,7 +2671,7 @@ input.classico-footer__field--phone {
   width: 14%;
   height: 2.4%;
   z-index: 2;
-  background: #efeff1;
+  background: var(--principal-paper, #efeff1);
   pointer-events: none;
   border-radius: 4px;
 }
@@ -2658,7 +2682,7 @@ input.classico-footer__field--phone {
   width: 16%;
   height: 2.4%;
   z-index: 2;
-  background: #efeff1;
+  background: var(--principal-paper, #efeff1);
   pointer-events: none;
   border-radius: 4px;
 }
@@ -2670,7 +2694,7 @@ input.classico-footer__field--phone {
   width: 34%;
   height: 5.2%;
   z-index: 2;
-  background: #efeff1;
+  background: var(--principal-paper, #efeff1);
   pointer-events: none;
   border-radius: 6px;
 }
@@ -2682,7 +2706,7 @@ input.classico-footer__field--phone {
   width: 34%;
   height: 3.8%;
   z-index: 2;
-  background: #efeff1;
+  background: var(--principal-paper, #efeff1);
   pointer-events: none;
   border-radius: 4px;
 }
@@ -2694,7 +2718,7 @@ input.classico-footer__field--phone {
   width: 78%;
   height: 3.6%;
   z-index: 2;
-  background: #efeff1;
+  background: var(--principal-paper, #efeff1);
   pointer-events: none;
   border-radius: 6px;
   transform: translateX(-50%);
@@ -2707,7 +2731,7 @@ input.classico-footer__field--phone {
   width: 82%;
   height: 2.2%;
   z-index: 2;
-  background: #efeff1;
+  background: var(--principal-paper, #efeff1);
   pointer-events: none;
   border-radius: 0;
   transform: translateX(-50%);
@@ -2880,8 +2904,8 @@ input.classico-footer__field--phone {
   border: 1.45px solid #c4a46a;
   border-radius: 999px;
   padding: 0.42rem 0.55rem 0.42rem 0.4rem;
-  background: #efeff1;
-  box-shadow: 0 0 0 3px #efeff1;
+  background: var(--principal-paper, #efeff1);
+  box-shadow: 0 0 0 3px var(--principal-paper, #efeff1);
   min-width: 0;
   position: relative;
   z-index: 1;
@@ -3128,8 +3152,8 @@ input.classico-footer__field--phone {
   justify-content: center;
   gap: 0.28rem;
   padding: 0.08rem 0.45rem 0.06rem;
-  background: #efeff1;
-  box-shadow: 8px 0 0 #efeff1, -8px 0 0 #efeff1, 0 4px 0 #efeff1;
+  background: var(--principal-paper, #efeff1);
+  box-shadow: 8px 0 0 var(--principal-paper, #efeff1), -8px 0 0 var(--principal-paper, #efeff1), 0 4px 0 var(--principal-paper, #efeff1);
   z-index: 3;
   border-radius: 4px;
   overflow: visible;
@@ -3479,6 +3503,10 @@ input.classico-footer__field--phone {
 /* ═══════════════════════════════════════════
    Missa de Sétimo Dia (temporário) — fundo + assets
    ═══════════════════════════════════════════ */
+.art--principal.art--bg-beige {
+  --principal-paper: #eadcc4;
+}
+
 .art--setimo {
   --setimo-navy: #1a2744;
   --setimo-gold: #c4a46a;
@@ -4693,15 +4721,21 @@ input.setimo-footer__field--phone {
     radial-gradient(circle at 12% 88%, rgba(90, 130, 180, 0.08), transparent 42%);
 }
 
-.art--definitivo.art--definitivo-beige {
-  --classico-paper: #d1af94;
-  background: #d1af94;
+.art--definitivo.art--definitivo-beige,
+.art--definitivo.art--bg-beige {
+  --classico-paper: #eadcc4;
+  background: #eadcc4;
 }
 
-.art--definitivo.art--definitivo-beige .definitivo-sheet {
+.art--definitivo.art--definitivo-beige .definitivo-sheet,
+.art--definitivo.art--bg-beige .definitivo-sheet {
   background:
-    radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.22), transparent 54%),
-    radial-gradient(circle at 12% 88%, rgba(120, 82, 52, 0.08), transparent 42%);
+    radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.38), transparent 54%),
+    radial-gradient(circle at 12% 88%, rgba(140, 108, 70, 0.08), transparent 42%);
+}
+
+.art--setimo.art--bg-beige {
+  --setimo-paper: #eadcc4;
 }
 
 .art--definitivo .art__inner {
